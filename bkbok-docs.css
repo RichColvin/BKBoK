@@ -2,7 +2,8 @@
    Made from the Rosetta manuals' rosetta-docs.css (Rosetta repo and
    RosettaSupportManual repo), recoloured honey: a honey-gold header with
    dark honey-brown text, amber-brown links on a cream page (option B,
-   chosen by Rich 22 November 2026). Plain CSS, no external files.
+   chosen by Rich 22 November 2026). Plain CSS; the fonts come from
+   fonts/fonts.css, linked in each page.
 
    Contrast (WCAG): header text on header 9.0:1, body text 15.1:1,
    headings 8.4:1, links 6.5:1, text in a note box 13:1.
@@ -12,22 +13,25 @@
      1.1 - 23 November 2026 - on a phone, layout tables holding columns
            (class "stack") go one under the other; only tables of data
            (class "lined") scroll sideways; captioned pictures fit the
-           screen */
+           screen
+     1.2 - 17 December 2026 - house style: Libre Caslon Text (fonts/fonts.css),
+           #E6E6E6 page, honey #915E10 headings, #FFEE9C notes, white panels;
+           the gold header band stays */
 
 :root {
-  --navy: #6b4200;       /* headings (the name is kept from the Rosetta stylesheet) */
-  --ink: #1d2330;
-  --muted: #6b5a3a;
-  --page: #fffaf0;       /* cream */
-  --backdrop: #fffaf0;
+  --navy: #915e10;       /* headings: honey, the BKBoK brand color (house style, 17 December 2026) */
+  --ink: #000000;
+  --muted: #5a4a2a;
+  --page: #e6e6e6;       /* house page gray */
+  --backdrop: #e6e6e6;
   --rule: #e2c98a;
-  --panel: #fff4d6;
+  --panel: #ffffff;
   --link: #8a4b00;       /* amber-brown */
   --link-hover: #5c3200;
   --header: #ffc30b;     /* honey gold */
   --header-ink: #3b2500; /* dark honey brown - white on honey gold is only 1.6:1 */
   --accent: #d99a00;
-  --note: #fff1c4;
+  --note: #ffee9c;
 }
 
 * { box-sizing: border-box; }
@@ -38,7 +42,7 @@ body {
   margin: 0;
   color: var(--ink);
   background: var(--backdrop);
-  font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "DejaVu Sans", Arial, sans-serif;
+  font: 17px/1.55 "Libre Caslon Text", "Big Caslon", Georgia, serif;
 }
 
 /* Hyphenation, as in the Sharpening Handbook: on for running text
@@ -131,7 +135,7 @@ h4 { font-size: 18px; }
 p { margin: .6em 0; }
 hr { border: 0; border-top: 1px solid var(--rule); margin: 1.4em 0; clear: both; }
 img { max-width: 100%; height: auto; }
-code, pre, kbd { font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: .92em; }
+code, pre, kbd { font-family: "Courier New", monospace; font-size: .92em; }
 pre { background: var(--panel); padding: 12px 14px; border-radius: 6px; overflow-x: auto; white-space: pre-wrap; }
 
 /* "On this page" */
