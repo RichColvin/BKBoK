@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sugar Syrup Calculator – Beekeeping Book of Knowledge</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="bkbok-docs.css">
+<script src="search-index.js" defer></script>
+<script src="bkbok-docs.js" defer></script>
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="BKBoK">
+<meta name="theme-color" content="#ffc30b">
+<style>
+.syrup { max-width: 520px; margin: 1.2em 0; padding: 14px 18px; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; }
+.syrup-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 10px 0; }
+.syrup-label { flex: 0 0 190px; }
+.syrup input { width: 5.5em; padding: 6px 8px; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--muted); border-radius: 4px; }
+.syrup-result { margin: 14px -18px 0; padding: 10px 18px; background: var(--note); font-size: 1.15em; }
+.syrup-message { margin: 10px 0 0; color: #cd3c21; }
+.syrup-message:empty { display: none; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" title="Index">
+    <img src="Images/BKBoK_Banner.png" alt="Beekeeping Book of Knowledge" width="716" height="60">
+  </a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="index.html">Index</a>
+    <a href="AboutThisSite.html">About This Site</a>
+  </nav>
+</header>
+<main class="page">
+  <p class="crumbs"><a href="index.html">Index</a> <span aria-hidden="true">›</span> <a href="FeedingTheBees.html">Feeding the Bees</a> <span aria-hidden="true">›</span> <span>Sugar Syrup Calculator</span></p>
+  <h1>Sugar Syrup Calculator</h1>
+
+  <div class="content">
+<p>This works out how much water to add to your sugar. Enter the ratio you want and the pounds of sugar; the water is worked out as you type.</p>
+<form class="syrup" id="syrup" autocomplete="off" onsubmit="return false">
+  <div class="syrup-row" role="group" aria-labelledby="ratio-label">
+    <span class="syrup-label" id="ratio-label">Ratio, sugar to water</span>
+    <span><input id="ratio-sugar" type="number" inputmode="decimal" min="0" step="any" value="2" aria-label="Parts sugar"> :
+    <input id="ratio-water" type="number" inputmode="decimal" min="0" step="any" value="1" aria-label="Parts water"></span>
+  </div>
+  <div class="syrup-row">
+    <label class="syrup-label" for="sugar-lb">Sugar</label>
+    <span><input id="sugar-lb" type="number" inputmode="decimal" min="0" step="any" value="10"> lb</span>
+  </div>
+  <div class="syrup-row syrup-result" role="status">
+    <span class="syrup-label">Water needed</span>
+    <span><strong><span id="water-gal">–</span> gal</strong> (<span id="water-qt">–</span> qt)</span>
+  </div>
+  <p id="syrup-message" class="syrup-message" role="alert"></p>
+</form>
+<noscript><p><strong>This calculator needs JavaScript, which is turned off in your browser.</strong></p></noscript>
+<p>Common ratios are 3:1, 2:1, 1:1, and 1:2. The first number is always the sugar. See <a href="FeedingTheBees.html#When-to-Feed">When to Feed Sugar Syrup</a> for which to use.</p>
+<h2 id="How-It-Works">How It Works</h2>
+<p>The ratio is by weight, so 2:1 means 2 lb of sugar for each 1 lb of water. A U.S. gallon of water weighs about 8.34 lb:</p>
+<p class="indent">Gallons of water = pounds of sugar × (parts water ÷ parts sugar) ÷ 8.34</p>
+<p>For example, 10 lb of sugar at 2:1 needs 5 lb of water, which is 0.60 gal.</p>
+  </div>
+<!--pager--><nav class="pager" aria-label="Previous and next page"><a class="pager-prev" href="FeedingTheBees.html"><span>Previous</span>Feeding the Bees</a><a class="pager-contents" href="index.html"><span>BKBoK</span>Index</a><a class="pager-next" href="Foundation.html"><span>Next</span>Foundation &amp; Comb</a></nav><!--/pager-->
+</main>
+<script>
+(function () {
+  var LB_PER_GALLON = 8.34;   // water, U.S. gallon
+  function box(id) { return document.getElementById(id); }
+  function show(n) {
+    return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function calculate() {
+    var sugar = parseFloat(box("ratio-sugar").value);
+    var water = parseFloat(box("ratio-water").value);
+    var pounds = parseFloat(box("sugar-lb").value);
+    var gallons = pounds * water / sugar / LB_PER_GALLON;
+    var good = sugar > 0 && water > 0 && pounds >= 0 && isFinite(gallons);
+    box("water-gal").textContent = good ? show(gallons) : "–";
+    box("water-qt").textContent = good ? show(gallons * 4) : "–";
+    box("syrup-message").textContent = good ? "" :
+      "Enter a number above zero in both ratio boxes, and the pounds of sugar.";
+  }
+  box("syrup").addEventListener("input", calculate);
+  window.addEventListener("pageshow", calculate);
+  calculate();
+})();
+</script>
+<footer class="site-footer">
+  <div class="footer-links">
+    <div><a href="AboutThisSite.html">About this Site</a></div>
+    <div class="footer-contact">Questions or comments?<br>
+      <a href="mailto:BeekeepingBoK@gmail.com">BeekeepingBoK@gmail.com</a></div>
+  </div>
+  <p><strong>Disclaimer:</strong> The process of beekeeping can cause injury or be a health hazard unless proper precautions are taken, including the wearing of appropriate protective equipment.</p>
+  <p class="copyright">This work is licensed under a <a class="online" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+</footer>
+</body>
+</html>
